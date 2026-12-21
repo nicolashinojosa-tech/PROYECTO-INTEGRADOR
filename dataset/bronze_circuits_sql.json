@@ -1,22 +1,56 @@
 {
-    "name":  "bronze_circuits_sql",
-    "properties":  {
-                       "linkedServiceName":  {
-                                                 "referenceName":  "ls_sql_dw",
-                                                 "type":  "LinkedServiceReference"
-                                             },
-                       "folder":  {
-                                      "name":  "Bronze/SQL"
-                                  },
-                       "annotations":  [
-
-                                       ],
-                       "type":  "AzureSqlTable",
-                       "typeProperties":  {
-                                              "schema":  "bronze",
-                                              "table":  "circuits",
-                                              "tableName":  "[bronze].[circuits]"
-                                          }
-                   },
-    "type":  "Microsoft.DataFactory/factories/datasets"
+	"name": "bronze_circuits_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Bronze/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{
+				"name": "circuitId",
+				"type": "String"
+			},
+			{
+				"name": "circuitRef",
+				"type": "String"
+			},
+			{
+				"name": "name",
+				"type": "String"
+			},
+			{
+				"name": "location",
+				"type": "String"
+			},
+			{
+				"name": "country",
+				"type": "String"
+			},
+			{
+				"name": "lat",
+				"type": "String"
+			},
+			{
+				"name": "lng",
+				"type": "String"
+			},
+			{
+				"name": "alt",
+				"type": "String"
+			},
+			{
+				"name": "url",
+				"type": "String"
+			}
+		],
+		"typeProperties": {
+			"tableName": "[bronze].[circuits]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
 }

@@ -1,22 +1,48 @@
 {
-    "name":  "bronze_pit_stops_sql",
-    "properties":  {
-                       "linkedServiceName":  {
-                                                 "referenceName":  "ls_sql_dw",
-                                                 "type":  "LinkedServiceReference"
-                                             },
-                       "folder":  {
-                                      "name":  "Bronze/SQL"
-                                  },
-                       "annotations":  [
-
-                                       ],
-                       "type":  "AzureSqlTable",
-                       "typeProperties":  {
-                                              "schema":  "bronze",
-                                              "table":  "pit_stops",
-                                              "tableName":  "[bronze].[pit_stops]"
-                                          }
-                   },
-    "type":  "Microsoft.DataFactory/factories/datasets"
+	"name": "bronze_pit_stops_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Bronze/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{
+				"name": "raceId",
+				"type": "String"
+			},
+			{
+				"name": "driverId",
+				"type": "String"
+			},
+			{
+				"name": "stop",
+				"type": "String"
+			},
+			{
+				"name": "lap",
+				"type": "String"
+			},
+			{
+				"name": "time",
+				"type": "String"
+			},
+			{
+				"name": "duration",
+				"type": "String"
+			},
+			{
+				"name": "milliseconds",
+				"type": "String"
+			}
+		],
+		"typeProperties": {
+			"tableName": "[bronze].[pit_stops]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
 }

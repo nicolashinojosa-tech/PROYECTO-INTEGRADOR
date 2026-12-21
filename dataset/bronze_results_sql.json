@@ -1,22 +1,92 @@
 {
-    "name":  "bronze_results_sql",
-    "properties":  {
-                       "linkedServiceName":  {
-                                                 "referenceName":  "ls_sql_dw",
-                                                 "type":  "LinkedServiceReference"
-                                             },
-                       "folder":  {
-                                      "name":  "Bronze/SQL"
-                                  },
-                       "annotations":  [
-
-                                       ],
-                       "type":  "AzureSqlTable",
-                       "typeProperties":  {
-                                              "schema":  "bronze",
-                                              "table":  "results",
-                                              "tableName":  "[bronze].[results]"
-                                          }
-                   },
-    "type":  "Microsoft.DataFactory/factories/datasets"
+	"name": "bronze_results_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Bronze/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{
+				"name": "resultId",
+				"type": "String"
+			},
+			{
+				"name": "raceId",
+				"type": "String"
+			},
+			{
+				"name": "driverId",
+				"type": "String"
+			},
+			{
+				"name": "constructorId",
+				"type": "String"
+			},
+			{
+				"name": "number",
+				"type": "String"
+			},
+			{
+				"name": "grid",
+				"type": "String"
+			},
+			{
+				"name": "position",
+				"type": "String"
+			},
+			{
+				"name": "positionText",
+				"type": "String"
+			},
+			{
+				"name": "positionOrder",
+				"type": "String"
+			},
+			{
+				"name": "points",
+				"type": "String"
+			},
+			{
+				"name": "laps",
+				"type": "String"
+			},
+			{
+				"name": "time",
+				"type": "String"
+			},
+			{
+				"name": "milliseconds",
+				"type": "String"
+			},
+			{
+				"name": "fastestLap",
+				"type": "String"
+			},
+			{
+				"name": "rank",
+				"type": "String"
+			},
+			{
+				"name": "fastestLapTime",
+				"type": "String"
+			},
+			{
+				"name": "fastestLapSpeed",
+				"type": "String"
+			},
+			{
+				"name": "statusId",
+				"type": "String"
+			}
+		],
+		"typeProperties": {
+			"tableName": "[bronze].[results]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
 }

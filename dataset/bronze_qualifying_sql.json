@@ -1,22 +1,56 @@
 {
-    "name":  "bronze_qualifying_sql",
-    "properties":  {
-                       "linkedServiceName":  {
-                                                 "referenceName":  "ls_sql_dw",
-                                                 "type":  "LinkedServiceReference"
-                                             },
-                       "folder":  {
-                                      "name":  "Bronze/SQL"
-                                  },
-                       "annotations":  [
-
-                                       ],
-                       "type":  "AzureSqlTable",
-                       "typeProperties":  {
-                                              "schema":  "bronze",
-                                              "table":  "qualifying",
-                                              "tableName":  "[bronze].[qualifying]"
-                                          }
-                   },
-    "type":  "Microsoft.DataFactory/factories/datasets"
+	"name": "bronze_qualifying_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Bronze/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{
+				"name": "qualifyId",
+				"type": "String"
+			},
+			{
+				"name": "raceId",
+				"type": "String"
+			},
+			{
+				"name": "driverId",
+				"type": "String"
+			},
+			{
+				"name": "constructorId",
+				"type": "String"
+			},
+			{
+				"name": "number",
+				"type": "String"
+			},
+			{
+				"name": "position",
+				"type": "String"
+			},
+			{
+				"name": "q1",
+				"type": "String"
+			},
+			{
+				"name": "q2",
+				"type": "String"
+			},
+			{
+				"name": "q3",
+				"type": "String"
+			}
+		],
+		"typeProperties": {
+			"tableName": "[bronze].[qualifying]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
 }

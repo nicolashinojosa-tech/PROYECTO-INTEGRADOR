@@ -1,22 +1,48 @@
 {
-    "name":  "bronze_constructor_standings_sql",
-    "properties":  {
-                       "linkedServiceName":  {
-                                                 "referenceName":  "ls_sql_dw",
-                                                 "type":  "LinkedServiceReference"
-                                             },
-                       "folder":  {
-                                      "name":  "Bronze/SQL"
-                                  },
-                       "annotations":  [
-
-                                       ],
-                       "type":  "AzureSqlTable",
-                       "typeProperties":  {
-                                              "schema":  "bronze",
-                                              "table":  "constructor_standings",
-                                              "tableName":  "[bronze].[constructor_standings]"
-                                          }
-                   },
-    "type":  "Microsoft.DataFactory/factories/datasets"
+	"name": "bronze_constructor_standings_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Bronze/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{
+				"name": "constructorStandingsId",
+				"type": "String"
+			},
+			{
+				"name": "raceId",
+				"type": "String"
+			},
+			{
+				"name": "constructorId",
+				"type": "String"
+			},
+			{
+				"name": "points",
+				"type": "String"
+			},
+			{
+				"name": "position",
+				"type": "String"
+			},
+			{
+				"name": "positionText",
+				"type": "String"
+			},
+			{
+				"name": "wins",
+				"type": "String"
+			}
+		],
+		"typeProperties": {
+			"tableName": "[bronze].[constructor_standings]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
 }
