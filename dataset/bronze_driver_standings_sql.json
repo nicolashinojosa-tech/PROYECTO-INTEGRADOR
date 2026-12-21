@@ -1,0 +1,22 @@
+{
+    "name":  "bronze_driver_standings_sql",
+    "properties":  {
+                       "linkedServiceName":  {
+                                                 "referenceName":  "ls_sql_dw",
+                                                 "type":  "LinkedServiceReference"
+                                             },
+                       "folder":  {
+                                      "name":  "Bronze/SQL"
+                                  },
+                       "annotations":  [
+
+                                       ],
+                       "type":  "AzureSqlTable",
+                       "typeProperties":  {
+                                              "schema":  "bronze",
+                                              "table":  "driver_standings",
+                                              "tableName":  "[bronze].[driver_standings]"
+                                          }
+                   },
+    "type":  "Microsoft.DataFactory/factories/datasets"
+}

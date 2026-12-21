@@ -1,0 +1,22 @@
+{
+    "name":  "bronze_constructors_sql",
+    "properties":  {
+                       "linkedServiceName":  {
+                                                 "referenceName":  "ls_sql_dw",
+                                                 "type":  "LinkedServiceReference"
+                                             },
+                       "folder":  {
+                                      "name":  "Bronze/SQL"
+                                  },
+                       "annotations":  [
+
+                                       ],
+                       "type":  "AzureSqlTable",
+                       "typeProperties":  {
+                                              "schema":  "bronze",
+                                              "table":  "constructors",
+                                              "tableName":  "[bronze].[constructors]"
+                                          }
+                   },
+    "type":  "Microsoft.DataFactory/factories/datasets"
+}

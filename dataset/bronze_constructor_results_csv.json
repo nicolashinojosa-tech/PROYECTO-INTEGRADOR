@@ -1,0 +1,31 @@
+{
+    "name":  "bronze_constructor_results_csv",
+    "properties":  {
+                       "linkedServiceName":  {
+                                                 "referenceName":  "ls_blob_raw",
+                                                 "type":  "LinkedServiceReference"
+                                             },
+                       "folder":  {
+                                      "name":  "Bronze/CSV"
+                                  },
+                       "annotations":  [
+
+                                       ],
+                       "type":  "DelimitedText",
+                       "typeProperties":  {
+                                              "location":  {
+                                                               "type":  "AzureBlobStorageLocation",
+                                                               "fileName":  "constructor_results.csv",
+                                                               "container":  "raw"
+                                                           },
+                                              "columnDelimiter":  ",",
+                                              "escapeChar":  "\\",
+                                              "firstRowAsHeader":  true,
+                                              "quoteChar":  "\""
+                                          },
+                       "schema":  [
+
+                                  ]
+                   },
+    "type":  "Microsoft.DataFactory/factories/datasets"
+}

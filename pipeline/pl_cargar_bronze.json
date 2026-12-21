@@ -1,0 +1,571 @@
+{
+    "name":  "pl_cargar_bronze",
+    "properties":  {
+                       "activities":  [
+                                          {
+                                              "name":  "Copy_circuits",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.circuits",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_circuits_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_circuits_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_constructors",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.constructors",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_constructors_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_constructors_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_constructor_results",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.constructor_results",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_constructor_results_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_constructor_results_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_constructor_standings",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.constructor_standings",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_constructor_standings_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_constructor_standings_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_drivers",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.drivers",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_drivers_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_drivers_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_driver_standings",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.driver_standings",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_driver_standings_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_driver_standings_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_lap_times",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.lap_times",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_lap_times_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_lap_times_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_pit_stops",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.pit_stops",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_pit_stops_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_pit_stops_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_qualifying",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.qualifying",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_qualifying_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_qualifying_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_races",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.races",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_races_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_races_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_results",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.results",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_results_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_results_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_seasons",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.seasons",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_seasons_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_seasons_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_sprint_results",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.sprint_results",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_sprint_results_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_sprint_results_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Copy_status",
+                                              "type":  "Copy",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "userProperties":  [
+
+                                                                 ],
+                                              "typeProperties":  {
+                                                                     "source":  {
+                                                                                    "type":  "DelimitedTextSource"
+                                                                                },
+                                                                     "sink":  {
+                                                                                  "type":  "AzureSqlSink",
+                                                                                  "preCopyScript":  "TRUNCATE TABLE bronze.status",
+                                                                                  "writeBehavior":  "insert"
+                                                                              },
+                                                                     "enableStaging":  false
+                                                                 },
+                                              "inputs":  [
+                                                             {
+                                                                 "referenceName":  "bronze_status_csv",
+                                                                 "type":  "DatasetReference"
+                                                             }
+                                                         ],
+                                              "outputs":  [
+                                                              {
+                                                                  "referenceName":  "bronze_status_sql",
+                                                                  "type":  "DatasetReference"
+                                                              }
+                                                          ]
+                                          }
+                                      ],
+                       "annotations":  [
+
+                                       ]
+                   },
+    "type":  "Microsoft.DataFactory/factories/pipelines"
+}

@@ -1,0 +1,22 @@
+{
+    "name":  "bronze_constructor_results_sql",
+    "properties":  {
+                       "linkedServiceName":  {
+                                                 "referenceName":  "ls_sql_dw",
+                                                 "type":  "LinkedServiceReference"
+                                             },
+                       "folder":  {
+                                      "name":  "Bronze/SQL"
+                                  },
+                       "annotations":  [
+
+                                       ],
+                       "type":  "AzureSqlTable",
+                       "typeProperties":  {
+                                              "schema":  "bronze",
+                                              "table":  "constructor_results",
+                                              "tableName":  "[bronze].[constructor_results]"
+                                          }
+                   },
+    "type":  "Microsoft.DataFactory/factories/datasets"
+}
