@@ -1,0 +1,11 @@
+{
+	"name": "adf-ucb-formula1-91427358",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus"
+}
