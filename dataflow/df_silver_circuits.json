@@ -53,7 +53,7 @@
 				"		country = case(upper(trim(country)) == 'USA', 'United States', upper(trim(country)) == 'BRAZIL', 'Brazil', upper(trim(country)) == 'AUSTRALIA', 'Australia', initCap(lower(trim(country)))),",
 				"		latitude = toDecimal(lat, 9, 6),",
 				"		longitude = toDecimal(lng, 9, 6),",
-				"		altitude_m = iif(isNull(alt) || trim(alt) == '' || upper(trim(alt)) == 'N/A' || trim(alt) == '\\\\N', null(), toInteger(alt))",
+				"		altitude_m = iif(isNull(alt) || trim(alt) == '' || upper(trim(alt)) == 'N/A', null(), toInteger(alt))",
 				"	) ~> limpiarCircuitos",
 				"limpiarCircuitos sink(allowSchemaDrift: true,",
 				"	validateSchema: false,",
