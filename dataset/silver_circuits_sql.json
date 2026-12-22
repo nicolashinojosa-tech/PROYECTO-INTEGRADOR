@@ -1,0 +1,28 @@
+{
+	"name": "silver_circuits_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{ "name": "circuit_id", "type": "Int32" },
+			{ "name": "circuit_ref", "type": "String" },
+			{ "name": "circuit_name", "type": "String" },
+			{ "name": "location", "type": "String" },
+			{ "name": "country", "type": "String" },
+			{ "name": "latitude", "type": "Decimal" },
+			{ "name": "longitude", "type": "Decimal" },
+			{ "name": "altitude_m", "type": "Int32" }
+		],
+		"typeProperties": {
+			"tableName": "[silver].[circuits]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

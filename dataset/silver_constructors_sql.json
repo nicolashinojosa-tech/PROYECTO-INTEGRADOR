@@ -1,0 +1,24 @@
+{
+	"name": "silver_constructors_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{ "name": "constructor_id", "type": "Int32" },
+			{ "name": "constructor_ref", "type": "String" },
+			{ "name": "constructor_name", "type": "String" },
+			{ "name": "nationality", "type": "String" }
+		],
+		"typeProperties": {
+			"tableName": "[silver].[constructors]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,27 @@
+{
+	"name": "silver_races_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{ "name": "race_id", "type": "Int32" },
+			{ "name": "season_year", "type": "Int16" },
+			{ "name": "round_number", "type": "Byte" },
+			{ "name": "circuit_id", "type": "Int32" },
+			{ "name": "race_name", "type": "String" },
+			{ "name": "race_date", "type": "Date" },
+			{ "name": "race_time_utc", "type": "String" }
+		],
+		"typeProperties": {
+			"tableName": "[silver].[races]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

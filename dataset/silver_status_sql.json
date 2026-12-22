@@ -1,0 +1,24 @@
+{
+	"name": "silver_status_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{ "name": "status_id", "type": "Int32" },
+			{ "name": "status_description", "type": "String" },
+			{ "name": "status_category", "type": "String" },
+			{ "name": "is_finished_flag", "type": "Boolean" }
+		],
+		"typeProperties": {
+			"tableName": "[silver].[status]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

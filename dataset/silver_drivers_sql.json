@@ -1,0 +1,29 @@
+{
+	"name": "silver_drivers_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{ "name": "driver_id", "type": "Int32" },
+			{ "name": "driver_ref", "type": "String" },
+			{ "name": "permanent_number", "type": "Int16" },
+			{ "name": "driver_code", "type": "String" },
+			{ "name": "forename", "type": "String" },
+			{ "name": "surname", "type": "String" },
+			{ "name": "full_name", "type": "String" },
+			{ "name": "dob", "type": "Date" },
+			{ "name": "nationality", "type": "String" }
+		],
+		"typeProperties": {
+			"tableName": "[silver].[drivers]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

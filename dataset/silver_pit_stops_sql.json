@@ -1,0 +1,26 @@
+{
+	"name": "silver_pit_stops_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_sql_dw",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Silver/SQL"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"structure": [
+			{ "name": "race_id", "type": "Int32" },
+			{ "name": "driver_id", "type": "Int32" },
+			{ "name": "stop_number", "type": "Byte" },
+			{ "name": "lap_number", "type": "Int16" },
+			{ "name": "duration_ms", "type": "Int32" },
+			{ "name": "duration_sec", "type": "Decimal" }
+		],
+		"typeProperties": {
+			"tableName": "[silver].[pit_stops]"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
