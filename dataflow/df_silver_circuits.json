@@ -12,7 +12,7 @@
 						"referenceName": "bronze_circuits_sql",
 						"type": "DatasetReference"
 					},
-					"name": "circuitosBronze"
+					"name": "source1"
 				}
 			],
 			"sinks": [
@@ -21,15 +21,15 @@
 						"referenceName": "silver_circuits_sql",
 						"type": "DatasetReference"
 					},
-					"name": "circuitosSilver"
+					"name": "sink1"
 				}
 			],
 			"transformations": [
 				{
-					"name": "limpiarCircuitos"
+					"name": "derivedColumn1"
 				},
 				{
-					"name": "seleccionarCircuitos"
+					"name": "derivedColumn2"
 				}
 			],
 			"scriptLines": [
@@ -47,17 +47,16 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> circuitosBronze",
-				"circuitosBronze derive(circuit_id = toInteger(circuitId),",
+				"     format: 'table') ~> source1",
+				"source1 derive(circuit_id = toInteger(circuitId),",
 				"          circuit_ref = trim(circuitRef),",
 				"          circuit_name = trim(name),",
 				"          location = initCap(lower(trim(location))),",
 				"          country = case(upper(trim(country)) == 'USA', 'United States', upper(trim(country)) == 'BRAZIL', 'Brazil', upper(trim(country)) == 'AUSTRALIA', 'Australia', initCap(lower(trim(country)))),",
 				"          latitude = toDecimal(lat, 9, 6),",
 				"          longitude = toDecimal(lng, 9, 6),",
-				"          altitude_m = iif(isNull(alt) || trim(alt) == '' || upper(trim(alt)) == 'N/A', toInteger(null()), toInteger(alt))",
-				") ~> limpiarCircuitos",
-				"limpiarCircuitos select(mapColumn(",
+				"          altitude_m = iif(isNull(alt) || trim(alt) == '' || upper(trim(alt)) == 'N/A', toInteger(null()), toInteger(alt))) ~> derivedColumn1",
+				"derivedColumn1 select(mapColumn(",
 				"          circuit_id,",
 				"          circuit_ref,",
 				"          circuit_name,",
@@ -68,8 +67,8 @@
 				"          altitude_m",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarCircuitos",
-				"seleccionarCircuitos sink(allowSchemaDrift: true,",
+				"     skipDuplicateMapOutputs: true) ~> derivedColumn2",
+				"derivedColumn2 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          circuit_id as integer,",
@@ -99,9 +98,8 @@
 				"          latitude,",
 				"          longitude,",
 				"          altitude_m",
-				"     )) ~> circuitosSilver"
+				"     )) ~> sink1"
 			]
 		}
-	},
-	"type": "Microsoft.DataFactory/factories/dataflows"
+	}
 }
