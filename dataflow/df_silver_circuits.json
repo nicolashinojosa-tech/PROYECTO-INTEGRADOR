@@ -27,6 +27,9 @@
 			"transformations": [
 				{
 					"name": "limpiarCircuitos"
+				},
+				{
+					"name": "seleccionarCircuitos"
 				}
 			],
 			"scriptLines": [
@@ -52,9 +55,21 @@
 				"          country = case(upper(trim(country)) == 'USA', 'United States', upper(trim(country)) == 'BRAZIL', 'Brazil', upper(trim(country)) == 'AUSTRALIA', 'Australia', initCap(lower(trim(country)))),",
 				"          latitude = toDecimal(lat, 9, 6),",
 				"          longitude = toDecimal(lng, 9, 6),",
-				"          altitude_m = iif(isNull(alt) || trim(alt) == '' || upper(trim(alt)) == 'N/A', toInteger(null()), toInteger(alt))\r",
+				"          altitude_m = iif(isNull(alt) || trim(alt) == '' || upper(trim(alt)) == 'N/A', toInteger(null()), toInteger(alt))",
 				") ~> limpiarCircuitos",
-				"limpiarCircuitos sink(allowSchemaDrift: true,",
+				"limpiarCircuitos select(mapColumn(",
+				"          circuit_id,",
+				"          circuit_ref,",
+				"          circuit_name,",
+				"          location,",
+				"          country,",
+				"          latitude,",
+				"          longitude,",
+				"          altitude_m",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarCircuitos",
+				"seleccionarCircuitos sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          circuit_id as integer,",
@@ -87,5 +102,6 @@
 				"     )) ~> circuitosSilver"
 			]
 		}
-	}
+	},
+	"type": "Microsoft.DataFactory/factories/dataflows"
 }
