@@ -10,13 +10,29 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
-			{ "name": "constructor_id", "type": "Int32" },
-			{ "name": "constructor_ref", "type": "String" },
-			{ "name": "constructor_name", "type": "String" },
-			{ "name": "nationality", "type": "String" }
+		"schema": [
+			{
+				"name": "constructor_id",
+				"type": "int",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "constructor_ref",
+				"type": "varchar"
+			},
+			{
+				"name": "constructor_name",
+				"type": "varchar"
+			},
+			{
+				"name": "nationality",
+				"type": "varchar"
+			}
 		],
 		"typeProperties": {
+			"schema": "silver",
+			"table": "constructors",
 			"tableName": "[silver].[constructors]"
 		}
 	},

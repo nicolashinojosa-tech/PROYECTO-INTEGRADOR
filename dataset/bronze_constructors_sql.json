@@ -10,29 +10,31 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
+		"schema": [
 			{
 				"name": "constructorId",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "constructorRef",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "name",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "nationality",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "url",
-				"type": "String"
+				"type": "nvarchar"
 			}
 		],
 		"typeProperties": {
+			"schema": "bronze",
+			"table": "constructors",
 			"tableName": "[bronze].[constructors]"
 		}
 	},
