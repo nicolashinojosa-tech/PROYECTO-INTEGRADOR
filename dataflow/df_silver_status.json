@@ -1,0 +1,62 @@
+{
+	"name": "df_silver_status",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_status_sql",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "silver_status_sql",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"statusId as string,",
+				"status as string",
+				"),",
+				"allowSchemaDrift: true,",
+				"validateSchema: false,",
+				"isolationLevel: 'READ_UNCOMMITTED',",
+				"format: 'table') ~> source1",
+				"source1 derive(",
+				"statusId = toInteger(statusId),",
+				"status = trim(status)",
+				") ~> derivedColumn1",
+				"derivedColumn1 sink(",
+				"allowSchemaDrift: true,",
+				"validateSchema: false,",
+				"deletable:false,",
+				"insertable:true,",
+				"updateable:false,",
+				"upsertable:false,",
+				"truncate:true,",
+				"format: 'table',",
+				"skipDuplicateMapInputs: true,",
+				"skipDuplicateMapOutputs: true,",
+				"errorHandlingOption: 'stopOnFirstError'",
+				") ~> sink1"
+			]
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/dataflows"
+}

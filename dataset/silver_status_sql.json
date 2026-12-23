@@ -10,13 +10,29 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
-			{ "name": "status_id", "type": "Int32" },
-			{ "name": "status_description", "type": "String" },
-			{ "name": "status_category", "type": "String" },
-			{ "name": "is_finished_flag", "type": "Boolean" }
+		"schema": [
+			{
+				"name": "status_id",
+				"type": "int",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "status_description",
+				"type": "varchar"
+			},
+			{
+				"name": "status_category",
+				"type": "varchar"
+			},
+			{
+				"name": "is_finished_flag",
+				"type": "bit"
+			}
 		],
 		"typeProperties": {
+			"schema": "silver",
+			"table": "status",
 			"tableName": "[silver].[status]"
 		}
 	},

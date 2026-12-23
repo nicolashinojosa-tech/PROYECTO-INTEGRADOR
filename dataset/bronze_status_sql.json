@@ -10,17 +10,19 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
+		"schema": [
 			{
 				"name": "statusId",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "status",
-				"type": "String"
+				"type": "nvarchar"
 			}
 		],
 		"typeProperties": {
+			"schema": "bronze",
+			"table": "status",
 			"tableName": "[bronze].[status]"
 		}
 	},
