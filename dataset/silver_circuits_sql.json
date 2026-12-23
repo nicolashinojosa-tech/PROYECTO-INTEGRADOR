@@ -10,17 +10,51 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
-			{ "name": "circuit_id", "type": "Int32" },
-			{ "name": "circuit_ref", "type": "String" },
-			{ "name": "circuit_name", "type": "String" },
-			{ "name": "location", "type": "String" },
-			{ "name": "country", "type": "String" },
-			{ "name": "latitude", "type": "Decimal" },
-			{ "name": "longitude", "type": "Decimal" },
-			{ "name": "altitude_m", "type": "Int32" }
+		"schema": [
+			{
+				"name": "circuit_id",
+				"type": "int",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "circuit_ref",
+				"type": "varchar"
+			},
+			{
+				"name": "circuit_name",
+				"type": "varchar"
+			},
+			{
+				"name": "location",
+				"type": "varchar"
+			},
+			{
+				"name": "country",
+				"type": "varchar"
+			},
+			{
+				"name": "latitude",
+				"type": "decimal",
+				"precision": 9,
+				"scale": 6
+			},
+			{
+				"name": "longitude",
+				"type": "decimal",
+				"precision": 9,
+				"scale": 6
+			},
+			{
+				"name": "altitude_m",
+				"type": "int",
+				"precision": 10,
+				"scale": 0
+			}
 		],
 		"typeProperties": {
+			"schema": "silver",
+			"table": "circuits",
 			"tableName": "[silver].[circuits]"
 		}
 	},

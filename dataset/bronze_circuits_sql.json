@@ -10,45 +10,47 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
+		"schema": [
 			{
 				"name": "circuitId",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "circuitRef",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "name",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "location",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "country",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "lat",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "lng",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "alt",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "url",
-				"type": "String"
+				"type": "nvarchar"
 			}
 		],
 		"typeProperties": {
+			"schema": "bronze",
+			"table": "circuits",
 			"tableName": "[bronze].[circuits]"
 		}
 	},
