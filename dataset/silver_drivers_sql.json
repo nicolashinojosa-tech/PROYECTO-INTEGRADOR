@@ -10,18 +10,51 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
-			{ "name": "driver_id", "type": "Int32" },
-			{ "name": "driver_ref", "type": "String" },
-			{ "name": "permanent_number", "type": "Int16" },
-			{ "name": "driver_code", "type": "String" },
-			{ "name": "forename", "type": "String" },
-			{ "name": "surname", "type": "String" },
-			{ "name": "full_name", "type": "String" },
-			{ "name": "dob", "type": "Date" },
-			{ "name": "nationality", "type": "String" }
+		"schema": [
+			{
+				"name": "driver_id",
+				"type": "int",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "driver_ref",
+				"type": "varchar"
+			},
+			{
+				"name": "permanent_number",
+				"type": "smallint",
+				"precision": 5,
+				"scale": 0
+			},
+			{
+				"name": "driver_code",
+				"type": "char"
+			},
+			{
+				"name": "forename",
+				"type": "varchar"
+			},
+			{
+				"name": "surname",
+				"type": "varchar"
+			},
+			{
+				"name": "full_name",
+				"type": "varchar"
+			},
+			{
+				"name": "dob",
+				"type": "date"
+			},
+			{
+				"name": "nationality",
+				"type": "varchar"
+			}
 		],
 		"typeProperties": {
+			"schema": "silver",
+			"table": "drivers",
 			"tableName": "[silver].[drivers]"
 		}
 	},

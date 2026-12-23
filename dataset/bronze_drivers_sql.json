@@ -10,45 +10,47 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
+		"schema": [
 			{
 				"name": "driverId",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "driverRef",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "number",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "code",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "forename",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "surname",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "dob",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "nationality",
-				"type": "String"
+				"type": "nvarchar"
 			},
 			{
 				"name": "url",
-				"type": "String"
+				"type": "nvarchar"
 			}
 		],
 		"typeProperties": {
+			"schema": "bronze",
+			"table": "drivers",
 			"tableName": "[bronze].[drivers]"
 		}
 	},

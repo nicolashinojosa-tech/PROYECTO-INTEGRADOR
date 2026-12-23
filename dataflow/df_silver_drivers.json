@@ -1,0 +1,111 @@
+{
+	"name": "df_silver_drivers",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_drivers_sql",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "silver_drivers_sql",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "aggregate1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"driverId as string,",
+				"driverRef as string,",
+				"number as string,",
+				"code as string,",
+				"forename as string,",
+				"surname as string,",
+				"dob as string,",
+				"nationality as string,",
+				"url as string",
+				"),",
+				"allowSchemaDrift: true,",
+				"validateSchema: false,",
+				"isolationLevel: 'READ_UNCOMMITTED',",
+				"format: 'table') ~> source1",
+				"source1 derive(",
+				"driver_id = toInteger(driverId),",
+				"driver_ref = trim(driverRef),",
+				"permanent_number = iif(isNull(number) || trim(number) == '' || trim(number) == '\\N', toInteger(null()), toInteger(number)),",
+				"driver_code = iif(isNull(code) || trim(code) == '' || trim(code) == '\\N', toString(null()), upper(trim(code))),",
+				"forename = trim(forename),",
+				"surname = trim(surname),",
+				"full_name = concat(trim(forename), ' ', trim(surname)),",
+				"dob = case(isNull(dob) || trim(dob) == '' || trim(dob) == '\\N', toDate(null()), isDate(trim(dob), 'yyyy-MM-dd'), toDate(trim(dob), 'yyyy-MM-dd'), isDate(trim(dob), 'yyyy/MM/dd'), toDate(trim(dob), 'yyyy/MM/dd'), isDate(trim(dob), 'dd-MMM-yyyy'), toDate(trim(dob), 'dd-MMM-yyyy'), isDate(trim(dob), 'MM-dd-yyyy'), toDate(trim(dob), 'MM-dd-yyyy'), isDate(trim(dob), 'dd-MM-yyyy'), toDate(trim(dob), 'dd-MM-yyyy'), isDate(trim(dob), 'dd/MM/yyyy'), toDate(trim(dob), 'dd/MM/yyyy'), isDate(trim(dob), 'MM/dd/yyyy'), toDate(trim(dob), 'MM/dd/yyyy'), toDate(null())),",
+				"nationality = initCap(lower(trim(nationality)))",
+				") ~> derivedColumn1",
+				"derivedColumn1 aggregate(",
+				"groupBy(driver_id),",
+				"driver_ref = first(driver_ref),",
+				"permanent_number = first(permanent_number),",
+				"driver_code = first(driver_code),",
+				"forename = first(forename),",
+				"surname = first(surname),",
+				"full_name = first(full_name),",
+				"dob = first(dob),",
+				"nationality = first(nationality)",
+				") ~> aggregate1",
+				"aggregate1 sink(",
+				"allowSchemaDrift: true,",
+				"validateSchema: false,",
+				"input(",
+				"driver_id as integer,",
+				"driver_ref as string,",
+				"permanent_number as integer,",
+				"driver_code as string,",
+				"forename as string,",
+				"surname as string,",
+				"full_name as string,",
+				"dob as date,",
+				"nationality as string",
+				"),",
+				"deletable:false,",
+				"insertable:true,",
+				"updateable:false,",
+				"upsertable:false,",
+				"truncate:true,",
+				"format: 'table',",
+				"skipDuplicateMapInputs: true,",
+				"skipDuplicateMapOutputs: true,",
+				"errorHandlingOption: 'stopOnFirstError',",
+				"mapColumn(",
+				"driver_id,",
+				"driver_ref,",
+				"permanent_number,",
+				"driver_code,",
+				"forename,",
+				"surname,",
+				"full_name,",
+				"dob,",
+				"nationality",
+				")) ~> sink1"
+			]
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/dataflows"
+}
