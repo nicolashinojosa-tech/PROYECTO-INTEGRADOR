@@ -10,16 +10,47 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
-			{ "name": "race_id", "type": "Int32" },
-			{ "name": "season_year", "type": "Int16" },
-			{ "name": "round_number", "type": "Byte" },
-			{ "name": "circuit_id", "type": "Int32" },
-			{ "name": "race_name", "type": "String" },
-			{ "name": "race_date", "type": "Date" },
-			{ "name": "race_time_utc", "type": "String" }
+		"schema": [
+			{
+				"name": "race_id",
+				"type": "int",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "season_year",
+				"type": "smallint",
+				"precision": 5,
+				"scale": 0
+			},
+			{
+				"name": "round_number",
+				"type": "tinyint",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "circuit_id",
+				"type": "int",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "race_name",
+				"type": "varchar"
+			},
+			{
+				"name": "race_date",
+				"type": "date"
+			},
+			{
+				"name": "race_time_utc",
+				"type": "time"
+			}
 		],
 		"typeProperties": {
+			"schema": "silver",
+			"table": "races",
 			"tableName": "[silver].[races]"
 		}
 	},

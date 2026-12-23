@@ -1,0 +1,100 @@
+{
+	"name": "df_silver_races",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_races_sql",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "silver_races_sql",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"raceId as string,",
+				"year as string,",
+				"round as string,",
+				"circuitId as string,",
+				"name as string,",
+				"date as string,",
+				"time as string,",
+				"url as string,",
+				"fp1_date as string,",
+				"fp1_time as string,",
+				"fp2_date as string,",
+				"fp2_time as string,",
+				"fp3_date as string,",
+				"fp3_time as string,",
+				"quali_date as string,",
+				"quali_time as string,",
+				"sprint_date as string,",
+				"sprint_time as string",
+				"),",
+				"allowSchemaDrift: true,",
+				"validateSchema: false,",
+				"isolationLevel: 'READ_UNCOMMITTED',",
+				"format: 'table') ~> source1",
+				"source1 derive(",
+				"race_id = toInteger(raceId),",
+				"season_year = toInteger(year),",
+				"round_number = toInteger(round),",
+				"circuit_id = toInteger(circuitId),",
+				"race_name = initCap(lower(trim(name))),",
+				"race_date = case(isNull(date) || trim(date) == '' || trim(date) == '\\N', toDate(null()), isDate(trim(date), 'yyyy-MM-dd'), toDate(trim(date), 'yyyy-MM-dd'), isDate(trim(date), 'yyyy/MM/dd'), toDate(trim(date), 'yyyy/MM/dd'), isDate(trim(date), 'dd-MMM-yyyy'), toDate(trim(date), 'dd-MMM-yyyy'), isDate(trim(date), 'MM-dd-yyyy'), toDate(trim(date), 'MM-dd-yyyy'), isDate(trim(date), 'dd-MM-yyyy'), toDate(trim(date), 'dd-MM-yyyy'), isDate(trim(date), 'dd/MM/yyyy'), toDate(trim(date), 'dd/MM/yyyy'), isDate(trim(date), 'MM/dd/yyyy'), toDate(trim(date), 'MM/dd/yyyy'), toDate(null())),",
+				"race_time_utc = iif(isNull(time) || trim(time) == '' || trim(time) == '\\N', toString(null()), trim(time))",
+				") ~> derivedColumn1",
+				"derivedColumn1 sink(",
+				"allowSchemaDrift: true,",
+				"validateSchema: false,",
+				"input(",
+				"race_id as integer,",
+				"season_year as integer,",
+				"round_number as integer,",
+				"circuit_id as integer,",
+				"race_name as string,",
+				"race_date as date,",
+				"race_time_utc as string",
+				"),",
+				"deletable:false,",
+				"insertable:true,",
+				"updateable:false,",
+				"upsertable:false,",
+				"truncate:true,",
+				"format: 'table',",
+				"skipDuplicateMapInputs: true,",
+				"skipDuplicateMapOutputs: true,",
+				"errorHandlingOption: 'stopOnFirstError',",
+				"mapColumn(",
+				"race_id,",
+				"season_year,",
+				"round_number,",
+				"circuit_id,",
+				"race_name,",
+				"race_date,",
+				"race_time_utc",
+				")) ~> sink1"
+			]
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/dataflows"
+}
