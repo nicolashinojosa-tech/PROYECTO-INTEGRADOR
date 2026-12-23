@@ -10,22 +10,24 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
-			{ "name": "result_id", "type": "Int32" },
-			{ "name": "race_id", "type": "Int32" },
-			{ "name": "driver_id", "type": "Int32" },
-			{ "name": "constructor_id", "type": "Int32" },
-			{ "name": "grid_position", "type": "Int16" },
-			{ "name": "final_position", "type": "Int16" },
-			{ "name": "position_order", "type": "Int16" },
-			{ "name": "points", "type": "Decimal" },
-			{ "name": "laps_completed", "type": "Int16" },
-			{ "name": "race_time_ms", "type": "Int64" },
-			{ "name": "fastest_lap_ms", "type": "Int32" },
-			{ "name": "fastest_lap_speed_kph", "type": "Decimal" },
-			{ "name": "status_id", "type": "Int32" }
+		"schema": [
+			{ "name": "result_id", "type": "int", "precision": 10, "scale": 0 },
+			{ "name": "race_id", "type": "int", "precision": 10, "scale": 0 },
+			{ "name": "driver_id", "type": "int", "precision": 10, "scale": 0 },
+			{ "name": "constructor_id", "type": "int", "precision": 10, "scale": 0 },
+			{ "name": "grid_position", "type": "smallint", "precision": 5, "scale": 0 },
+			{ "name": "final_position", "type": "smallint", "precision": 5, "scale": 0 },
+			{ "name": "position_order", "type": "smallint", "precision": 5, "scale": 0 },
+			{ "name": "points", "type": "decimal", "precision": 6, "scale": 2 },
+			{ "name": "laps_completed", "type": "smallint", "precision": 5, "scale": 0 },
+			{ "name": "race_time_ms", "type": "bigint", "precision": 19, "scale": 0 },
+			{ "name": "fastest_lap_ms", "type": "int", "precision": 10, "scale": 0 },
+			{ "name": "fastest_lap_speed_kph", "type": "decimal", "precision": 6, "scale": 3 },
+			{ "name": "status_id", "type": "int", "precision": 10, "scale": 0 }
 		],
 		"typeProperties": {
+			"schema": "silver",
+			"table": "results",
 			"tableName": "[silver].[results]"
 		}
 	},

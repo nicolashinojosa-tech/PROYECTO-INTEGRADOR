@@ -10,81 +10,29 @@
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"structure": [
-			{
-				"name": "resultId",
-				"type": "String"
-			},
-			{
-				"name": "raceId",
-				"type": "String"
-			},
-			{
-				"name": "driverId",
-				"type": "String"
-			},
-			{
-				"name": "constructorId",
-				"type": "String"
-			},
-			{
-				"name": "number",
-				"type": "String"
-			},
-			{
-				"name": "grid",
-				"type": "String"
-			},
-			{
-				"name": "position",
-				"type": "String"
-			},
-			{
-				"name": "positionText",
-				"type": "String"
-			},
-			{
-				"name": "positionOrder",
-				"type": "String"
-			},
-			{
-				"name": "points",
-				"type": "String"
-			},
-			{
-				"name": "laps",
-				"type": "String"
-			},
-			{
-				"name": "time",
-				"type": "String"
-			},
-			{
-				"name": "milliseconds",
-				"type": "String"
-			},
-			{
-				"name": "fastestLap",
-				"type": "String"
-			},
-			{
-				"name": "rank",
-				"type": "String"
-			},
-			{
-				"name": "fastestLapTime",
-				"type": "String"
-			},
-			{
-				"name": "fastestLapSpeed",
-				"type": "String"
-			},
-			{
-				"name": "statusId",
-				"type": "String"
-			}
+		"schema": [
+			{ "name": "resultId", "type": "nvarchar" },
+			{ "name": "raceId", "type": "nvarchar" },
+			{ "name": "driverId", "type": "nvarchar" },
+			{ "name": "constructorId", "type": "nvarchar" },
+			{ "name": "number", "type": "nvarchar" },
+			{ "name": "grid", "type": "nvarchar" },
+			{ "name": "position", "type": "nvarchar" },
+			{ "name": "positionText", "type": "nvarchar" },
+			{ "name": "positionOrder", "type": "nvarchar" },
+			{ "name": "points", "type": "nvarchar" },
+			{ "name": "laps", "type": "nvarchar" },
+			{ "name": "time", "type": "nvarchar" },
+			{ "name": "milliseconds", "type": "nvarchar" },
+			{ "name": "fastestLap", "type": "nvarchar" },
+			{ "name": "rank", "type": "nvarchar" },
+			{ "name": "fastestLapTime", "type": "nvarchar" },
+			{ "name": "fastestLapSpeed", "type": "nvarchar" },
+			{ "name": "statusId", "type": "nvarchar" }
 		],
 		"typeProperties": {
+			"schema": "bronze",
+			"table": "results",
 			"tableName": "[bronze].[results]"
 		}
 	},

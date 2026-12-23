@@ -1,0 +1,121 @@
+{
+	"name": "df_silver_results",
+	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "bronze_results_sql",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "silver_results_sql",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "aggregate1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"resultId as string,",
+				"raceId as string,",
+				"driverId as string,",
+				"constructorId as string,",
+				"number as string,",
+				"grid as string,",
+				"position as string,",
+				"positionText as string,",
+				"positionOrder as string,",
+				"points as string,",
+				"laps as string,",
+				"time as string,",
+				"milliseconds as string,",
+				"fastestLap as string,",
+				"rank as string,",
+				"fastestLapTime as string,",
+				"fastestLapSpeed as string,",
+				"statusId as string",
+				"),",
+				"allowSchemaDrift: true,",
+				"validateSchema: false,",
+				"isolationLevel: 'READ_UNCOMMITTED',",
+				"format: 'table') ~> source1",
+				"source1 derive(",
+				"resultId = toInteger(resultId),",
+				"raceId = toInteger(raceId),",
+				"driverId = toInteger(driverId),",
+				"constructorId = toInteger(constructorId),",
+				"number = iif(isNull(number) || trim(number) == '' || trim(number) == '\\N', toString(null()), trim(number)),",
+				"grid = toInteger(grid),",
+				"position = iif(isNull(position) || trim(position) == '' || trim(position) == '\\N', toInteger(null()), toInteger(position)),",
+				"positionText = trim(positionText),",
+				"positionOrder = toInteger(positionOrder),",
+				"points = toDecimal(points, 6, 2),",
+				"laps = toInteger(laps),",
+				"time = iif(isNull(time) || trim(time) == '' || trim(time) == '\\N', toString(null()), trim(time)),",
+				"milliseconds = iif(isNull(milliseconds) || trim(milliseconds) == '' || trim(milliseconds) == '\\N', toLong(null()), toLong(milliseconds)),",
+				"fastestLap = iif(isNull(fastestLap) || trim(fastestLap) == '' || trim(fastestLap) == '\\N', toString(null()), trim(fastestLap)),",
+				"rank = iif(isNull(rank) || trim(rank) == '' || trim(rank) == '\\N', toString(null()), trim(rank)),",
+				"fastestLapTime = iif(isNull(fastestLapTime) || trim(fastestLapTime) == '' || trim(fastestLapTime) == '\\N', toInteger(null()), toInteger(split(fastestLapTime, ':')[1]) * 60000 + toInteger(split(split(fastestLapTime, ':')[2], '.')[1]) * 1000 + toInteger(split(split(fastestLapTime, ':')[2], '.')[2])),",
+				"fastestLapSpeed = iif(isNull(fastestLapSpeed) || trim(fastestLapSpeed) == '' || trim(fastestLapSpeed) == '\\N', toDecimal(null()), toDecimal(fastestLapSpeed, 6, 3)),",
+				"statusId = toInteger(statusId)",
+				") ~> derivedColumn1",
+				"derivedColumn1 filter(raceId != 99999 && driverId != 99999 && constructorId != 99999) ~> filter1",
+				"filter1 aggregate(",
+				"groupBy(resultId),",
+				"raceId = first(raceId),",
+				"driverId = first(driverId),",
+				"constructorId = first(constructorId),",
+				"number = first(number),",
+				"grid = first(grid),",
+				"position = first(position),",
+				"positionText = first(positionText),",
+				"positionOrder = first(positionOrder),",
+				"points = first(points),",
+				"laps = first(laps),",
+				"time = first(time),",
+				"milliseconds = first(milliseconds),",
+				"fastestLap = first(fastestLap),",
+				"rank = first(rank),",
+				"fastestLapTime = first(fastestLapTime),",
+				"fastestLapSpeed = first(fastestLapSpeed),",
+				"statusId = first(statusId)",
+				") ~> aggregate1",
+				"aggregate1 sink(",
+				"allowSchemaDrift: true,",
+				"validateSchema: false,",
+				"deletable:false,",
+				"insertable:true,",
+				"updateable:false,",
+				"upsertable:false,",
+				"truncate:true,",
+				"format: 'table',",
+				"skipDuplicateMapInputs: true,",
+				"skipDuplicateMapOutputs: true,",
+				"errorHandlingOption: 'stopOnFirstError'",
+				") ~> sink1"
+			]
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/dataflows"
+}
